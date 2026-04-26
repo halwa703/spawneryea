@@ -1,0 +1,20 @@
+local ServerStorage = game:GetService("ServerStorage")
+local spawnFolder = workspace.Spawns
+
+local items = {"Knife", "Gun"}
+
+while true do
+	task.wait(5)
+
+	local spawnPoints = spawnFolder:GetChildren()
+	local spawnPoint = spawnPoints[math.random(1, #spawnPoints)]
+
+	local itemName = items[math.random(1, #items)]
+	local item = ServerStorage:FindFirstChild(itemName)
+
+	if item then
+		local clone = item:Clone()
+		clone.Parent = workspace
+		clone.CFrame = spawnPoint.CFrame + Vector3.new(0, 2, 0)
+	end
+end
